@@ -1,0 +1,78 @@
+.stock-count-intake .stock-count-file {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  padding: 1rem 0;
+}
+
+.stock-count-intake .stock-count-file p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.stock-count-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.stock-count-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.stock-count-summary > div {
+  padding: 0.65rem 0.8rem;
+  background: rgba(80, 120, 176, 0.1);
+  border-radius: 10px;
+}
+
+.stock-count-summary dd {
+  margin: 0;
+  font-size: 1.55em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stock-count-table-heading,
+.stock-count-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.stock-count-table-heading label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.stock-count-table-heading h3 {
+  margin: 0;
+}
+
+.stock-count-intake .table-wrap {
+  margin-top: 0.5rem;
+}
+
+.stock-count-intake td:nth-child(-n + 3),
+.stock-count-intake td:nth-child(5) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.stock-count-pagination {
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .stock-count-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
