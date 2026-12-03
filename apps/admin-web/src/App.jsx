@@ -22,6 +22,7 @@ import Shopee004ExceptionsPanel from "./Shopee004ExceptionsPanel.jsx";
 import SpecialVigilantProducts from "./SpecialVigilantProducts.jsx";
 import StockCheckPanel from "./StockCheckPanel.jsx";
 import StockCountIntakePanel from "./stockcount/StockCountIntakePanel.jsx";
+import StockCountSnapshotsPanel from "./stockcount/StockCountSnapshotsPanel.jsx";
 import LoginScreen from "./LoginScreen.jsx";
 import AdminNavigation from "./AdminNavigation.jsx";
 import AdminAccountActions from "./AdminAccountActions.jsx";
@@ -33,6 +34,7 @@ import {
   getNavigationGroups,
   canUseStockCheck,
   stockCountIntakeView,
+  stockCountSnapshotsView,
   stockCostAuditView,
   taxonomyReviewView,
   taxonomyView,
@@ -2003,6 +2005,8 @@ export default function App() {
         <FocusProductsPanel csrfToken={session.csrfToken} isAdminUser={isAdminUser} branchCode={branchCode} onNavigateBack={() => setView("branch-stock")} />
       ) : view === stockCostAuditView && isAdminUser ? (
         <StockCostAuditPanel branchCode={branchCode} />
+      ) : view === stockCountSnapshotsView && isAdminUser ? (
+        <StockCountSnapshotsPanel />
       ) : view === stockCountIntakeView && isAdminUser ? (
         <StockCountIntakePanel />
       ) : view === "category-review" && isAdminUser ? (

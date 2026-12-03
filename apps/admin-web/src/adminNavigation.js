@@ -1,11 +1,13 @@
 export const defaultAdminView = "receipts";
 export const stockCostAuditView = "stock-cost-audit";
 export const stockCountIntakeView = "stock-count-intake";
+export const stockCountSnapshotsView = "stock-count-snapshots";
 export const taxonomyView = "product-taxonomy";
 export const taxonomyReviewView = "taxonomy-review";
 export const adminOnlyViews = [
   stockCostAuditView,
   stockCountIntakeView,
+  stockCountSnapshotsView,
   "category-review",
   "ingredient-dictionary",
   taxonomyView,
@@ -51,6 +53,7 @@ const ADMIN_VIEW_ROUTE_SEGMENTS = {
   "pjk-documents": "pjk-documents",
   [stockCostAuditView]: "stock-cost-audit",
   [stockCountIntakeView]: "stock-count-intake",
+  [stockCountSnapshotsView]: "stock-count-snapshots",
   "category-review": "category-review",
   "ingredient-dictionary": "ingredient-dictionary",
   [taxonomyView]: "taxonomy",
@@ -85,6 +88,10 @@ export function getNavigationGroups(isAdminUser, hideDashboard = false, stockChe
         { label: "ใบรับสินค้า", view: "receipts", description: "ตรวจใบรับสินค้าและโลโก้ Supplier" },
         { label: "สต็อกสาขา", view: "branch-stock", description: "สถานะสต็อกแยกตามสาขา" },
         ...(isAdminUser ? [{
+          label: "รับข้อมูลเพื่อออกใบนับสต๊อก",
+          view: stockCountSnapshotsView,
+          description: "ตรวจยอดจาก POS1 ตามสาขา คลัง และรอบ",
+        }, {
           label: "รับ Excel ผลนับสต๊อก",
           view: stockCountIntakeView,
           description: "ตรวจไฟล์ผลนับก่อนส่งเข้าสาขา",
