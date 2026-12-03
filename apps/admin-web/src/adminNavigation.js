@@ -1,9 +1,11 @@
 export const defaultAdminView = "receipts";
 export const stockCostAuditView = "stock-cost-audit";
+export const stockCountIntakeView = "stock-count-intake";
 export const taxonomyView = "product-taxonomy";
 export const taxonomyReviewView = "taxonomy-review";
 export const adminOnlyViews = [
   stockCostAuditView,
+  stockCountIntakeView,
   "category-review",
   "ingredient-dictionary",
   taxonomyView,
@@ -48,6 +50,7 @@ const ADMIN_VIEW_ROUTE_SEGMENTS = {
   "report-print-register": "report-print-register",
   "pjk-documents": "pjk-documents",
   [stockCostAuditView]: "stock-cost-audit",
+  [stockCountIntakeView]: "stock-count-intake",
   "category-review": "category-review",
   "ingredient-dictionary": "ingredient-dictionary",
   [taxonomyView]: "taxonomy",
@@ -81,6 +84,11 @@ export function getNavigationGroups(isAdminUser, hideDashboard = false, stockChe
       items: [
         { label: "ใบรับสินค้า", view: "receipts", description: "ตรวจใบรับสินค้าและโลโก้ Supplier" },
         { label: "สต็อกสาขา", view: "branch-stock", description: "สถานะสต็อกแยกตามสาขา" },
+        ...(isAdminUser ? [{
+          label: "รับ Excel ผลนับสต๊อก",
+          view: stockCountIntakeView,
+          description: "ตรวจไฟล์ผลนับก่อนส่งเข้าสาขา",
+        }] : []),
         ...(stockCheckAllowed ? [{label:"เช็คสินค้า",view:"stock-check",description:"ผลนับจาก PDA สาขา 001"}] : []),
         { label: "สต๊อกดูย้อนหลัง", view: "branch-stock-history", description: "ประวัติสต๊อกสะสมตามรอบเวลา sync" },
         { label: "คำแนะนำสต๊อก", view: "stock-recommendations", description: "ระบบแนะนำว่าควรถือสต๊อก ขอสาขาอื่น หรือซื้อเพิ่มเท่าไหร่" },

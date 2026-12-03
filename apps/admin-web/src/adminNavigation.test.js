@@ -13,6 +13,17 @@ afterEach(() => {
 });
 
 describe("admin navigation model", () => {
+  it("puts the stock count intake under product data for admins only", () => {
+    const productItems = (admin) => getNavigationGroups(admin)
+      .find((group) => group.id === "product-data").items.map((item) => item.view);
+    expect(productItems(true)).toContain("stock-count-intake");
+    expect(productItems(false)).not.toContain("stock-count-intake");
+    expect(adminOnlyViews).toContain("stock-count-intake");
+    expect(buildAdminViewHash("stock-count-intake")).toBe("#/stock-count-intake");
+    window.history.replaceState({}, "", "/#/stock-count-intake");
+    expect(readAdminViewFromLocation()).toBe("stock-count-intake");
+  });
+
   it("exposes Shopee exception approvals only in the admin quality group", () => {
     expect(getNavigationGroups(false).flatMap(group => group.items).map(item => item.view)).not.toContain("shopee004-exceptions");
     expect(getNavigationGroups(true).find(group => group.id === "data-quality").items.map(item => item.view)).toContain("shopee004-exceptions");
